@@ -9,8 +9,8 @@ export const metadata: Metadata = {
   description: 'Page where are stored all your rated movies (only locally)',
 };
 
-export function RatedMoviesPage(props: { searchParams: { [key: string]: string } }) {
-  const { searchParams } = props;
+export async function RatedMoviesPage(props: { searchParams: Promise<{ [key: string]: string }> }) {
+  const searchParams = await props.searchParams;
 
   return (
     <>

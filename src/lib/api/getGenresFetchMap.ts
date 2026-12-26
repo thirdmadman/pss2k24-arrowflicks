@@ -25,6 +25,11 @@ export async function getGenresFetchMap() {
     return null;
   }
 
+  if (!response.ok) {
+    console.error('TMDB genres request failed:', response.status, 'for', resultUrl);
+    return null;
+  }
+
   let result: null | IGenresResponse = null;
 
   try {

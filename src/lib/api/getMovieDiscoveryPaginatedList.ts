@@ -40,6 +40,11 @@ export async function getMovieDiscoveryPaginatedList(
     return null;
   }
 
+  if (!response.ok) {
+    console.error('TMDB discovery request failed:', response.status, 'for', resultUrl);
+    return null;
+  }
+
   let result: null | IMovieDiscoverResponse = null;
 
   try {

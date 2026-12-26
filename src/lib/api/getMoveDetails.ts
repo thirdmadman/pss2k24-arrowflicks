@@ -22,6 +22,11 @@ export async function getMoveDetails(moveId: string) {
     return null;
   }
 
+  if (!response.ok) {
+    console.error('TMDB details request failed:', response.status, 'for', resultUrl);
+    return null;
+  }
+
   let result: null | IMovieDetailsResponse = null;
 
   try {

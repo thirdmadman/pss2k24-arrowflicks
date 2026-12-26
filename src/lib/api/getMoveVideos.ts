@@ -22,6 +22,11 @@ export async function getMoveVideos(moveId: string) {
     return null;
   }
 
+  if (!response.ok) {
+    console.error('TMDB videos request failed:', response.status, 'for', resultUrl);
+    return null;
+  }
+
   let result: null | IMovieVideoResponse = null;
 
   try {

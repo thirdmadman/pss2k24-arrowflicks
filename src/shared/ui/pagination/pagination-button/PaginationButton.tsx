@@ -1,3 +1,5 @@
+'use client';
+
 import { UrlObject } from 'url';
 import { UnstyledButton } from '@mantine/core';
 import Link from 'next/link';

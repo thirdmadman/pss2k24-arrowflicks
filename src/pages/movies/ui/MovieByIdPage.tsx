@@ -3,8 +3,8 @@ import { getMoveDetails } from '@/lib/api/getMoveDetails';
 import { PageLayout } from '@/shared/ui/page-layout';
 import { MovieByIdPageContent } from './MovieByIdPageContent';
 
-export async function generateMetadata({ params }: { params: { id: string } }): Promise<Metadata> {
-  const movieId = params.id;
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id: movieId } = await params;
   const movieData = await getMoveDetails(movieId);
   return {
     title: `ArrowFlicks - ${movieData ? movieData.title : movieId}`,
@@ -12,8 +12,8 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   };
 }
 
-export function MovieByIdPage({ params }: { params: { id: string } }) {
-  const movieId = params.id;
+export async function MovieByIdPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id: movieId } = await params;
 
   return (
     <PageLayout>

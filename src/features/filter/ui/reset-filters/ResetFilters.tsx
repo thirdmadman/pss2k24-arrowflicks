@@ -1,3 +1,5 @@
+'use client';
+
 import { Group, UnstyledButton, Text } from '@mantine/core';
 import Link from 'next/link';
 import { getColor } from '@/shared/configs';

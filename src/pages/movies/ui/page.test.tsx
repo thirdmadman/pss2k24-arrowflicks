@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/await-thenable */
-
 import { screen } from '@testing-library/react';
 import { render } from '@/__tests__/test-utils/render';
 import { MovieByIdPage } from './MovieByIdPage';
@@ -59,12 +57,12 @@ describe('MovieByIdPage page', () => {
   });
 
   it('should render without failing', async () => {
-    const { container } = render(await MovieByIdPage({ params: { id: '0' } }));
+    const { container } = render(await MovieByIdPage({ params: Promise.resolve({ id: '0' }) }));
     expect(container.firstElementChild).not.toBeNull();
   });
 
   it('should contain title', async () => {
-    render(await MovieByIdPage({ params: { id: '0' } }));
+    render(await MovieByIdPage({ params: Promise.resolve({ id: '0' }) }));
     expect(screen.getByText('ArrowFlicks')).not.toBeNull();
     expect(screen.findAllByTitle('Movies')).not.toBeNull();
 
