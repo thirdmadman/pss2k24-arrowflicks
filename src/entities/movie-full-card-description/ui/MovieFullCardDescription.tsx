@@ -53,11 +53,11 @@ export function MovieFullCardDescription(props: IMovieFullCardDescriptionProps) 
                 height="281"
                 src={trailerLink}
                 title="YouTube video player"
-                frameBorder="0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerPolicy="strict-origin-when-cross-origin"
                 allowFullScreen
                 style={{
+                  border: 'none',
                   borderRadius: '9px',
                   padding: '3px 4px',
                   maxWidth: '500px',

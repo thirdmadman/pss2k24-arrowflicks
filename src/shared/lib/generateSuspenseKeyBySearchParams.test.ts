@@ -2,7 +2,7 @@ import { generateSuspenseKeyBySearchParams } from './generateSuspenseKeyBySearch
 
 describe('generateSuspenseKeyBySearchParams', () => {
   it('should return empty string if searchParams not present', () => {
-    const result = generateSuspenseKeyBySearchParams(undefined as unknown as { a: string });
+    const result = generateSuspenseKeyBySearchParams(undefined);
 
     expect(result).toBe('');
   });
@@ -12,7 +12,7 @@ describe('generateSuspenseKeyBySearchParams', () => {
 
     expect(resultArray).toBe('');
 
-    const resultObjectEmpty = generateSuspenseKeyBySearchParams({} as unknown as { a: string });
+    const resultObjectEmpty = generateSuspenseKeyBySearchParams({});
 
     expect(resultObjectEmpty).toBe('');
   });

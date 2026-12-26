@@ -34,7 +34,7 @@ export function PaginationButton(props: IPaginationButtonProps) {
       href={href}
       scroll={false}
     >
-      {chevron ? chevron : text}
+      {chevron ?? text}
     </UnstyledButton>
   );
 }

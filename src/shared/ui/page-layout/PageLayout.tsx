@@ -20,7 +20,7 @@ export function PageLayout(props: IPageLayoutProps) {
 
   return (
     <Flex wrap="nowrap" gap={0} mih="100%" className={classes.container}>
-      <Flex className={`${classes.sidebar} ${isNavigationExpanded && classes.sidebarExpanded}`}>
+      <Flex className={`${classes.sidebar} ${isNavigationExpanded ? classes.sidebarExpanded : ''}`}>
         <Burger
           opened={isNavigationExpanded}
           onClick={() => setIsNavigationExpanded(!isNavigationExpanded)}
@@ -28,12 +28,12 @@ export function PageLayout(props: IPageLayoutProps) {
           color={isNavigationExpanded ? 'gray.6' : 'purple.5'}
           className={classes.burger}
         />
-        <div className={`${classes.logo} ${!isNavigationExpanded && classes.logoHidden}`}>
+        <div className={`${classes.logo} ${isNavigationExpanded ? '' : classes.logoHidden}`}>
           <Logo />
         </div>
 
         <Stack
-          className={`${classes.navigationContainer} ${isNavigationExpanded && classes.navigationContainerVisible}`}
+          className={`${classes.navigationContainer} ${isNavigationExpanded ? classes.navigationContainerVisible : ''}`}
         >
           {navigationMenu.map((el) => (
             <TabButton text={el.name} href={el.link} key={el.name}></TabButton>

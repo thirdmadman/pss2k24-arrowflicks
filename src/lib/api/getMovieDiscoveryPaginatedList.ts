@@ -24,14 +24,14 @@ export async function getMovieDiscoveryPaginatedList(
   const paramRatingFrom = ratingFrom ? `&vote_average.gte=${ratingFrom}` : '';
   const paramRatingTo = ratingTo ? `&vote_average.lte=${ratingTo}` : '';
 
-  const resultUrl = `${process.env.TMDB_API_URL}/discover/movie?include_adult=false&include_video=false&language=en-US${paramPage}${paramSortBy}${paramYear}${paramWithGenres}${paramRatingFrom}${paramRatingTo}`;
+  const resultUrl = `${process.env.TMDB_API_URL ?? ''}/discover/movie?include_adult=false&include_video=false&language=en-US${paramPage}${paramSortBy}${paramYear}${paramWithGenres}${paramRatingFrom}${paramRatingTo}`;
 
   let response = null;
 
   try {
     response = await fetch(resultUrl, {
       headers: {
-        Authorization: `Bearer ${process.env.TMDB_API_TOKEN}`,
+        Authorization: `Bearer ${process.env.TMDB_API_TOKEN ?? ''}`,
       },
       next: { revalidate: 60 * 60 * 24 },
     });

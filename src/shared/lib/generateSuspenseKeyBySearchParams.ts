@@ -18,7 +18,7 @@ export function generateSuspenseKeyBySearchParams(
     return filteredElements.filter((el) => Boolean(el)).join('_');
   }
 
-  const filteredKeys = Object.keys(searchParams).filter((el) => toInclude.includes(String(el)));
+  const filteredKeys = Object.keys(searchParams).filter((el) => toInclude.includes(el));
 
   return filteredKeys.map((key) => searchParams[key]).join('_');
 }

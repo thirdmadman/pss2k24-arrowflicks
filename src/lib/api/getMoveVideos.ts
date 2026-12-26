@@ -6,14 +6,14 @@ export async function getMoveVideos(moveId: string) {
     return getMoveVideosResponseMock;
   }
 
-  const resultUrl = `${process.env.TMDB_API_URL}/movie/${moveId}/videos?language=en-US`;
+  const resultUrl = `${process.env.TMDB_API_URL ?? ''}/movie/${moveId}/videos?language=en-US`;
 
   let response = null;
 
   try {
     response = await fetch(resultUrl, {
       headers: {
-        Authorization: `Bearer ${process.env.TMDB_API_TOKEN}`,
+        Authorization: `Bearer ${process.env.TMDB_API_TOKEN ?? ''}`,
       },
       next: { revalidate: 60 * 60 * 24 },
     });

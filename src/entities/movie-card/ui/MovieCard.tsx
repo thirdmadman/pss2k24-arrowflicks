@@ -71,7 +71,9 @@ export function MovieCard(props: IMovieCardProps) {
               Genres
             </Text>
             <Text c="black" size="16px">
-              {(genres?.join(', ').length ?? 0) > 30 ? `${genres?.join(', ').slice(0, 30)}...` : genres?.join(', ')}
+              {(genres?.join(', ').length ?? 0) > 30
+                ? `${genres?.join(', ').slice(0, 30) ?? ''}...`
+                : genres?.join(', ')}
             </Text>
           </Group>
         </Flex>

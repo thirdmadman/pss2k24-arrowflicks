@@ -31,6 +31,11 @@ export function SelectInput(props: ISelectInputProps) {
     }
   }
 
+  let selectValue: string | null = defaultValue ?? null;
+  if (value) {
+    selectValue = value;
+  }
+
   const colorGrey = getColor('grey', 5);
   const colorPurple = getColor('purple', 5);
 
@@ -47,7 +52,7 @@ export function SelectInput(props: ISelectInputProps) {
       label={label}
       placeholder={placeholder}
       data={options}
-      value={(value ? value : defaultValue) ?? null}
+      value={selectValue}
       onDropdownClose={() => setIsDropDownOpened(false)}
       onDropdownOpen={() => setIsDropDownOpened(true)}
       defaultValue={defaultValue}

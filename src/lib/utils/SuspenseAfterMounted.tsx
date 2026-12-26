@@ -1,6 +1,6 @@
 'use client';
 
-import React, { ReactNode, Suspense, useEffect } from 'react';
+import { ReactNode, Suspense, useEffect } from 'react';
 import { useMounted } from '@/lib/utils/MountedProvider';
 
 export function SuspenseAfterMounted({

@@ -11,10 +11,10 @@ export function useGetQuery(queryKey: string) {
   const updateQuery = (value: string | undefined, isReload = false) => {
     const newQuery = updateGetQuery(queryKey, value, searchParams);
     if (isReload) {
-      router.push(`${pathname}${newQuery}`, { scroll: false });
+      router.push(`${pathname ?? ''}${newQuery}`, { scroll: false });
       return;
     }
-    router.replace(`${pathname}${newQuery}`, { scroll: false });
+    router.replace(`${pathname ?? ''}${newQuery}`, { scroll: false });
   };
 
   return [updateQuery];

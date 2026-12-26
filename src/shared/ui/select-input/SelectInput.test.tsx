@@ -34,8 +34,8 @@ describe('SelectInput component', () => {
         label={'MultiSelectInputLabel'}
         placeholder={'MultiSelectInputPlaceholder'}
         options={['1', '2']}
-        queryKey="queryKey"
         allowDeselect
+        onChangeAction={vi.fn()}
       />
     );
     expect(container.firstElementChild).not.toBeNull();
@@ -47,8 +47,8 @@ describe('SelectInput component', () => {
         label={'MultiSelectInputLabel'}
         placeholder={'MultiSelectInputPlaceholder'}
         options={['1', '12345678']}
-        queryKey="queryKey"
         allowDeselect
+        onChangeAction={vi.fn()}
       />
     );
     expect(screen.getByText('MultiSelectInputLabel')).not.toBeNull();
@@ -60,8 +60,8 @@ describe('SelectInput component', () => {
         label={'MultiSelectInputLabel'}
         placeholder={'MultiSelectInputPlaceholder'}
         options={['1', '12345678']}
-        queryKey="queryKey"
         allowDeselect
+        onChangeAction={vi.fn()}
       />
     );
     expect(screen.getByText('12345678')).not.toBeNull();

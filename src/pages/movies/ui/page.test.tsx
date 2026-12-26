@@ -68,6 +68,6 @@ describe('MovieByIdPage page', () => {
     expect(screen.getByText('ArrowFlicks')).not.toBeNull();
     expect(screen.findAllByTitle('Movies')).not.toBeNull();
 
-    expect(mocks.MovieByIdPageContent).toBeCalledWith({ movieId: '0' }, {});
+    expect(mocks.MovieByIdPageContent).toHaveBeenCalledWith({ movieId: '0' }, {});
   });
 });

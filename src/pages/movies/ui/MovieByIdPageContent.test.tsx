@@ -80,7 +80,7 @@ describe('MovieByIdPageContent', () => {
   it('should contain title', async () => {
     render(await MovieByIdPageContent({ movieId: '0' }));
 
-    expect(mocks.BreadcrumbsNavigation).toBeCalledWith(
+    expect(mocks.BreadcrumbsNavigation).toHaveBeenCalledWith(
       {
         items: [
           {
@@ -96,7 +96,7 @@ describe('MovieByIdPageContent', () => {
       {}
     );
 
-    expect(mocks.MovieFullCard).toBeCalledWith(
+    expect(mocks.MovieFullCard).toHaveBeenCalledWith(
       {
         budget: '$160,000,000',
         duration: '2h 25m',
@@ -116,7 +116,7 @@ describe('MovieByIdPageContent', () => {
       {}
     );
 
-    expect(mocks.MovieFullCardDescription).toBeCalledWith(
+    expect(mocks.MovieFullCardDescription).toHaveBeenCalledWith(
       {
         description:
           // eslint-disable-next-line prettier/prettier

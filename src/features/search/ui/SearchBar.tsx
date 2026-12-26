@@ -31,7 +31,9 @@ export function SearchBar({ searchParams, isInstant = false }: { searchParams: I
       rightSection={<PrimaryButton text="Search" size="small" onClickEvent={() => setGetQuery(searchQuery, true)} />}
       defaultValue={query}
       onChange={(e) => {
-        isInstant && setGetQuery(e.currentTarget.value, false);
+        if (isInstant) {
+          setGetQuery(e.currentTarget.value, false);
+        }
         setSearchQuery(e.currentTarget.value);
       }}
       aria-label="Search movie title"

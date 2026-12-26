@@ -7,7 +7,7 @@ export const formatDate = (timestamp: string) =>
 export const formatDuration = (durationInMinutes: number) => {
   const hours = Math.floor(durationInMinutes / 60);
   const minutes = durationInMinutes % 60;
-  return `${hours}h ${minutes}m`;
+  return `${String(hours)}h ${String(minutes)}m`;
 };
 
 export const formatNumberOfReviews = (countOfReviews: number) => {

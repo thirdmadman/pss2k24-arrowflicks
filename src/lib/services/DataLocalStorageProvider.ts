@@ -15,7 +15,7 @@ class DataLocalStorageProvider {
   public static isNotEmpty() {
     const localStorageData = localStorage.getItem(DataLocalStorageProvider.localStorageItemName);
 
-    if (localStorageData && localStorageData.startsWith('{')) {
+    if (localStorageData?.startsWith('{')) {
       const dataILocalConfigs = JSON.parse(localStorageData) as ILocalConfigs;
       const localStorageKeysNumber = Object.keys(dataILocalConfigs).length;
       if (localStorageKeysNumber > 0) {
@@ -57,7 +57,7 @@ class DataLocalStorageProvider {
       userData,
       version: configVersion,
     };
-    return configs as ILocalConfigs;
+    return configs;
   }
 }
 

@@ -30,14 +30,26 @@ describe('InputNumber component', () => {
 
   it('should render without failing', () => {
     const { container } = render(
-      <InputNumber value={12345678} placeholder="InputNumberPlaceholder" min={10} max={100000000} queryKey="queryKey" />
+      <InputNumber
+        value={12345678}
+        placeholder="InputNumberPlaceholder"
+        min={10}
+        max={100000000}
+        onChangeAction={vi.fn()}
+      />
     );
     expect(container.firstElementChild).not.toBeNull();
   });
 
   it('should contain given number', () => {
     render(
-      <InputNumber value={12345678} placeholder="InputNumberPlaceholder" min={10} max={100000000} queryKey="queryKey" />
+      <InputNumber
+        value={12345678}
+        placeholder="InputNumberPlaceholder"
+        min={10}
+        max={100000000}
+        onChangeAction={vi.fn()}
+      />
     );
     expect(screen.getByDisplayValue(12345678)).not.toBeNull();
   });
